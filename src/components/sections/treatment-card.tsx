@@ -46,6 +46,7 @@ export function TreatmentCard({
           label={treatment.imageLabel}
           className="h-56 w-full sm:h-64"
           sizes="(min-width: 768px) 50vw, 100vw"
+          fit={treatment.imageFit}
         />
       ) : (
         <div className="bg-primary/10 flex h-56 w-full items-center justify-center sm:h-64">

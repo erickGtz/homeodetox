@@ -18,9 +18,17 @@ export const homeContent = {
     title: "Salud natural con respaldo científico y clínico",
     subtitle:
       "Medicina integrativa y homeopatía en la Ciudad de México. Consultas personalizadas, terapias guiadas por ultrasonido y divulgación para acompañar tu salud.",
+    image: {
+      src: "/images/hero-inicio.png",
+      alt: "Frascos de vidrio con plantas medicinales secas",
+    },
     actions: [
       { label: "Agendar consulta", href: "/agendar", variant: "primary" as const },
-      { label: "Conocer servicios", href: "/servicios/consulta", variant: "outline" as const },
+      {
+        label: "Conocer servicios",
+        href: "/servicios/consulta",
+        variant: "outline-light" as const,
+      },
     ],
     highlights: ["Productos homeopáticos", "Consulta médica", "Divulgación"],
   },

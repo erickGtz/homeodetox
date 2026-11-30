@@ -10,7 +10,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = buildMetadata({
   title: terapiasContent.seo.title,
   description: terapiasContent.seo.description,
-  path: "/servicios/terapias",
+  path: "/servicios/procedimientos",
 });
 
 export default function TerapiasPage() {

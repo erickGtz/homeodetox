@@ -63,6 +63,7 @@ export default function Home() {
         eyebrow={hero.eyebrow}
         title={hero.title}
         subtitle={hero.subtitle}
+        image={hero.image}
         actions={hero.actions}
         highlights={hero.highlights}
       />

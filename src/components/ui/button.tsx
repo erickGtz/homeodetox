@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
+type ButtonVariant = "primary" | "secondary" | "outline" | "outline-light" | "ghost";
 type ButtonSize = "sm" | "md";
 
 type ButtonProps = {
@@ -17,6 +17,8 @@ const variantClasses: Record<ButtonVariant, string> = {
   primary: "bg-primary text-on-primary hover:bg-primary-dark",
   secondary: "bg-secondary text-on-primary hover:bg-primary",
   outline: "border border-primary text-primary hover:bg-primary hover:text-on-primary",
+  "outline-light":
+    "border border-white/80 text-white hover:border-primary hover:bg-primary hover:text-on-primary",
   ghost: "text-primary hover:bg-primary/10",
 };
 

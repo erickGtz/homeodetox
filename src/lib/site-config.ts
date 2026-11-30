@@ -22,7 +22,8 @@ export type SiteConfig = {
   }[];
 };
 
-const address = "Av. Insurgentes Sur 1872, Florida, Álvaro Obregón, 01030, CDMX";
+const address =
+  "Centro Comercial Town Center El Rosario, Col. El Rosario, Azcapotzalco, 02430, Ciudad de México, CDMX";
 const whatsappNumber = "5212222222222";
 
 export function getWhatsAppLink(message?: string) {

@@ -8,6 +8,7 @@ type MediaFrameProps = {
   className?: string;
   sizes?: string;
   priority?: boolean;
+  fit?: "cover" | "contain";
 };
 
 export function MediaFrame({
@@ -17,6 +18,7 @@ export function MediaFrame({
   className,
   sizes = "100vw",
   priority = false,
+  fit = "cover",
 }: MediaFrameProps) {
   return (
     <div className={cn("bg-placeholder relative overflow-hidden", className)}>
@@ -27,7 +29,7 @@ export function MediaFrame({
           fill
           priority={priority}
           sizes={sizes}
-          className="object-cover"
+          className={cn(fit === "contain" ? "object-contain" : "object-cover")}
         />
       ) : (
         <div

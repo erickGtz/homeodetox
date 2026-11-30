@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/container";
 type HeroAction = {
   label: string;
   href: string;
-  variant?: "primary" | "secondary" | "outline" | "ghost";
+  variant?: "primary" | "secondary" | "outline" | "outline-light" | "ghost";
 };
 
 type HeroProps = {

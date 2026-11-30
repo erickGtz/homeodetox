@@ -1,3 +1,5 @@
+import { siteConfig } from "@/lib/site-config";
+
 export type FaqEntry = {
   id: string;
   question: string;
@@ -33,7 +35,7 @@ export const faqEntries: FaqEntry[] = [
     id: "ubicacion",
     question: "¿Dónde está el consultorio?",
     answer:
-      "Atendemos en Av. Insurgentes Sur 1872, Florida, Álvaro Obregón, 01030, Ciudad de México. El mapa de la página muestra la ubicación exacta y el horario de atención es de lunes a viernes, de 9:00 AM a 7:00 PM.",
+      `Atendemos en ${siteConfig.contact.address}. El mapa de la página muestra la ubicación exacta y el horario de atención es de lunes a viernes, de 9:00 AM a 7:00 PM.`,
   },
   {
     id: "productos",

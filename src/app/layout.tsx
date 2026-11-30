@@ -3,9 +3,8 @@ import { Header } from "@/components/layout/header";
 import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
 import { siteConfig } from "@/lib/site-config";
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Fraunces, Lora, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { Lora, Plus_Jakarta_Sans } from "next/font/google";
 
 const lora = Lora({
   subsets: ["latin"],
@@ -16,12 +15,6 @@ const lora = Lora({
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-plus-jakarta",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
   display: "swap",
 });
 
