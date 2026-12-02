@@ -65,14 +65,14 @@ export default function Home() {
         subtitle={hero.subtitle}
         image={hero.image}
         actions={hero.actions}
-        highlights={hero.highlights}
+        //highlights={hero.highlights}
       />
 
       <ServiceShowcase
         title={services.title}
         subtitle={services.subtitle}
         items={services.items}
-        footerCta={services.eventsCta}
+        //footerCta={services.eventsCta}
       />
 
       <WhyHomeoDetox
