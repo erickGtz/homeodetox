@@ -9,7 +9,14 @@ type MediaFrameProps = {
   sizes?: string;
   priority?: boolean;
   fit?: "cover" | "contain";
+  align?: "center" | "top" | "bottom";
 };
+
+const alignClasses = {
+  center: "object-center",
+  top: "object-top",
+  bottom: "object-bottom",
+} as const;
 
 export function MediaFrame({
   src,
@@ -19,6 +26,7 @@ export function MediaFrame({
   sizes = "100vw",
   priority = false,
   fit = "cover",
+  align = "center",
 }: MediaFrameProps) {
   return (
     <div className={cn("bg-placeholder relative overflow-hidden", className)}>
@@ -29,7 +37,7 @@ export function MediaFrame({
           fill
           priority={priority}
           sizes={sizes}
-          className={cn(fit === "contain" ? "object-contain" : "object-cover")}
+          className={cn(fit === "contain" ? "object-contain" : "object-cover", alignClasses[align])}
         />
       ) : (
         <div

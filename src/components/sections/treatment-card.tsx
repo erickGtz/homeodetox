@@ -1,11 +1,6 @@
-
 "use client";
 
-import {
-  IconChevronLeft,
-  IconChevronRight,
-  IconPlay,
-} from "@/components/ui/icons";
+import { IconChevronLeft, IconChevronRight, IconPlay } from "@/components/ui/icons";
 
 import { MediaFrame } from "@/components/ui/media-frame";
 
@@ -29,15 +24,12 @@ type TreatmentCardProps = {
   onSelect: () => void;
 };
 
-export function TreatmentCard({
-  treatment,
-  onSelect,
-}: TreatmentCardProps) {
+export function TreatmentCard({ treatment, onSelect }: TreatmentCardProps) {
   return (
     <button
       type="button"
       onClick={onSelect}
-      className="border-border bg-surface group flex h-full flex-col overflow-hidden rounded-3xl border text-left shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+      className="border-border bg-surface group focus-visible:outline-primary flex h-full flex-col overflow-hidden rounded-3xl border text-left shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4"
     >
       {treatment.image ? (
         <MediaFrame
@@ -47,6 +39,7 @@ export function TreatmentCard({
           className="h-56 w-full sm:h-64"
           sizes="(min-width: 768px) 50vw, 100vw"
           fit={treatment.imageFit}
+          align={treatment.imagePosition}
         />
       ) : (
         <div className="bg-primary/10 flex h-56 w-full items-center justify-center sm:h-64">
@@ -57,14 +50,10 @@ export function TreatmentCard({
       )}
 
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-primary-dark text-xl font-semibold">
-          {treatment.title}
-        </h3>
+        <h3 className="text-primary-dark text-xl font-semibold">{treatment.title}</h3>
 
         {treatment.description ? (
-          <p className="text-text-muted mt-3 text-sm leading-relaxed">
-            {treatment.description}
-          </p>
+          <p className="text-text-muted mt-3 text-sm leading-relaxed">{treatment.description}</p>
         ) : null}
 
         <span className="text-primary mt-5 text-sm font-semibold transition-colors group-hover:underline">
@@ -78,13 +67,8 @@ export function TreatmentCard({
 /* =========================================
    DETALLE DEL TRATAMIENTO
 ========================================= */
-function getImageClassName(
-  width: number,
-  height: number,
-) {
-  return width >= height
-    ? "object-cover"
-    : "object-contain";
+function getImageClassName(width: number, height: number) {
+  return width >= height ? "object-cover" : "object-contain";
 }
 
 type TreatmentDetailProps = {
@@ -94,12 +78,7 @@ type TreatmentDetailProps = {
   onBack: () => void;
 };
 
-export function TreatmentDetail({
-  treatment,
-  activities,
-  labels,
-  onBack,
-}: TreatmentDetailProps) {
+export function TreatmentDetail({ treatment, activities, labels, onBack }: TreatmentDetailProps) {
   const trackRef = useRef<HTMLUListElement>(null);
 
   const [activeStep, setActiveStep] = useState(0);
@@ -108,9 +87,7 @@ export function TreatmentDetail({
 
   const activeCode = treatment.steps[activeStep];
 
-  const activeActivity = activeCode
-    ? activities[activeCode]
-    : undefined;
+  const activeActivity = activeCode ? activities[activeCode] : undefined;
 
   const media = activeActivity?.media ?? [];
   const total = media.length;
@@ -144,14 +121,9 @@ export function TreatmentDetail({
       return;
     }
 
-    const current = Math.round(
-      track.scrollLeft / track.clientWidth,
-    );
+    const current = Math.round(track.scrollLeft / track.clientWidth);
 
-    const clamped = Math.min(
-      Math.max(current, 0),
-      total - 1,
-    );
+    const clamped = Math.min(Math.max(current, 0), total - 1);
 
     if (clamped !== index) {
       setIndex(clamped);
@@ -169,14 +141,13 @@ export function TreatmentDetail({
 
   return (
     <section className="border-border bg-surface overflow-hidden rounded-3xl border shadow-sm">
-
       {/* VOLVER AL CATÁLOGO */}
 
       <div className="border-border border-b px-5 py-4 sm:px-7">
         <button
           type="button"
           onClick={onBack}
-          className="text-primary-dark flex items-center gap-2 text-sm font-semibold transition-colors hover:text-primary"
+          className="text-primary-dark hover:text-primary flex items-center gap-2 text-sm font-semibold transition-colors"
         >
           <IconChevronLeft className="size-4" />
           Volver a procedimientos
@@ -186,11 +157,9 @@ export function TreatmentDetail({
       {/* CONTENIDO PRINCIPAL */}
 
       <div className="grid items-start gap-8 p-4 sm:p-7 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-10 lg:p-9">
-
         {/* COLUMNA IZQUIERDA: CARRUSEL */}
 
         <div className="min-w-0">
-
           <div className="mb-5">
             <p className="text-primary text-xs font-semibold tracking-[0.25em] uppercase">
               Galería del procedimiento
@@ -202,103 +171,90 @@ export function TreatmentDetail({
           </div>
 
           <div className="bg-primary-dark relative overflow-hidden rounded-2xl">
-
             {total > 0 ? (
               <ul
                 key={`${treatment.slug}-${activeCode}`}
                 ref={trackRef}
                 onScroll={handleScroll}
                 aria-label={activeActivity?.title ?? treatment.title}
-                className="relative flex aspect-video w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                className="relative flex aspect-video w-full snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto overflow-y-hidden [&::-webkit-scrollbar]:hidden"
               >
-                
-{media.map((item) => {
-  const isPlaying = playingId === item.id && Boolean(item.url);
+                {media.map((item) => {
+                  const isPlaying = playingId === item.id && Boolean(item.url);
 
-  return (
-    <li
-      key={item.id}
-      className="h-full w-full min-w-full snap-start"
-      aria-label={item.title}
-    >
-      <div className="relative flex h-full w-full items-center justify-center">
+                  return (
+                    <li
+                      key={item.id}
+                      className="h-full w-full min-w-full snap-start"
+                      aria-label={item.title}
+                    >
+                      <div className="relative flex h-full w-full items-center justify-center">
+                        {/* VIDEO */}
+                        {item.type === "video" ? (
+                          isPlaying ? (
+                            <video
+                              src={item.url}
+                              title={item.title}
+                              controls
+                              autoPlay
+                              playsInline
+                              className="absolute inset-0 h-full w-full object-contain"
+                            />
+                          ) : (
+                            <button
+                              type="button"
+                              disabled={!item.url}
+                              onClick={() => setPlayingId(item.id)}
+                              className={cn(
+                                "flex h-full w-full flex-col items-center justify-center gap-4 px-6 text-center transition-colors",
+                                item.url ? "hover:bg-white/10" : "cursor-not-allowed",
+                              )}
+                            >
+                              <span className="flex size-16 items-center justify-center rounded-full bg-white/15 text-white">
+                                <IconPlay className="size-7" />
+                              </span>
 
-        {/* VIDEO */}
-        {item.type === "video" ? (
-          isPlaying ? (
-            <video
-              src={item.url}
-              title={item.title}
-              controls
-              autoPlay
-              playsInline
-              className="absolute inset-0 h-full w-full object-contain"
-            />
-          ) : (
-            <button
-              type="button"
-              disabled={!item.url}
-              onClick={() => setPlayingId(item.id)}
-              className={cn(
-                "flex h-full w-full flex-col items-center justify-center gap-4 px-6 text-center transition-colors",
-                item.url
-                  ? "hover:bg-white/10"
-                  : "cursor-not-allowed",
-              )}
-            >
-              <span className="flex size-16 items-center justify-center rounded-full bg-white/15 text-white">
-                <IconPlay className="size-7" />
-              </span>
+                              <span className="text-base font-medium text-white sm:text-lg">
+                                {item.title}
+                              </span>
 
-              <span className="text-base font-medium text-white sm:text-lg">
-                {item.title}
-              </span>
+                              <span className="text-xs font-semibold tracking-[0.2em] text-white/60 uppercase">
+                                {item.url ? labels.videoPlay : labels.videoPending}
+                              </span>
+                            </button>
+                          )
+                        ) : /* IMAGEN */
+                        item.url ? (
+                          <div className="absolute inset-0">
+                            <Image
+                              src={item.url}
+                              alt={item.title}
+                              fill
+                              unoptimized
+                              sizes="(max-width: 1024px) 100vw, 65vw"
+                              className="object-contain"
+                              onLoad={(event) => {
+                                const img = event.currentTarget;
 
-              <span className="text-xs font-semibold tracking-[0.2em] text-white/60 uppercase">
-                {item.url ? labels.videoPlay : labels.videoPending}
-              </span>
-            </button>
-          )
-        ) : (
-          /* IMAGEN */
-          item.url ? (
-            <div className="absolute inset-0">
-              <Image
-  src={item.url}
-  alt={item.title}
-  fill
-  unoptimized
-  sizes="(max-width: 1024px) 100vw, 65vw"
-  className="object-contain"
-  onLoad={(event) => {
-    const img = event.currentTarget;
+                                img.classList.remove("object-cover", "object-contain");
 
-    img.classList.remove("object-cover", "object-contain");
+                                img.classList.add(
+                                  getImageClassName(img.naturalWidth, img.naturalHeight),
+                                );
+                              }}
+                            />
+                          </div>
+                        ) : (
+                          <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-6 text-center">
+                            <span className="text-sm text-white">{item.title}</span>
 
-    img.classList.add(
-      getImageClassName(img.naturalWidth, img.naturalHeight),
-    );
-  }}
-/>
-            </div>
-          ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-6 text-center">
-              <span className="text-sm text-white">
-                {item.title}
-              </span>
-
-              <span className="text-xs text-white/60">
-                {labels.videoPending}
-              </span>
-            </div>
-          )
-        )}
-
-      </div>
-    </li>
-  );
-})}
-
+                            <span className="text-xs text-white/60">{labels.videoPending}</span>
+                          </div>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             ) : (
               <div className="flex aspect-video flex-col items-center justify-center gap-3 px-6 text-center">
@@ -306,9 +262,7 @@ export function TreatmentDetail({
                   <IconPlay className="size-7 text-white/70" />
                 </span>
 
-                <p className="text-sm font-medium text-white">
-                  {labels.videoPending}
-                </p>
+                <p className="text-sm font-medium text-white">{labels.videoPending}</p>
 
                 <p className="max-w-xs text-xs leading-relaxed text-white/60">
                   Todavía no hay imágenes ni videos disponibles para esta actividad.
@@ -320,11 +274,7 @@ export function TreatmentDetail({
           {/* CONTROLES DEL CARRUSEL */}
 
           <div className="mt-4 flex items-center justify-between gap-3">
-
-            <p
-              aria-live="polite"
-              className="text-text-muted text-xs font-semibold tracking-wide"
-            >
+            <p aria-live="polite" className="text-text-muted text-xs font-semibold tracking-wide">
               {total > 0
                 ? labels.slideLabel
                     .replace("{current}", String(index + 1))
@@ -339,7 +289,7 @@ export function TreatmentDetail({
                   onClick={() => goTo(index - 1)}
                   disabled={index === 0}
                   aria-label={labels.previousSlide}
-                  className="border-border text-primary-dark flex size-10 items-center justify-center rounded-full border transition-colors hover:bg-primary/10 disabled:opacity-35"
+                  className="border-border text-primary-dark hover:bg-primary/10 flex size-10 items-center justify-center rounded-full border transition-colors disabled:opacity-35"
                 >
                   <IconChevronLeft className="size-4" />
                 </button>
@@ -349,7 +299,7 @@ export function TreatmentDetail({
                   onClick={() => goTo(index + 1)}
                   disabled={index === total - 1}
                   aria-label={labels.nextSlide}
-                  className="border-border text-primary-dark flex size-10 items-center justify-center rounded-full border transition-colors hover:bg-primary/10 disabled:opacity-35"
+                  className="border-border text-primary-dark hover:bg-primary/10 flex size-10 items-center justify-center rounded-full border transition-colors disabled:opacity-35"
                 >
                   <IconChevronRight className="size-4" />
                 </button>
@@ -381,7 +331,6 @@ export function TreatmentDetail({
         {/* COLUMNA DERECHA: INFORMACIÓN Y ETAPAS */}
 
         <div className="flex min-w-0 flex-col gap-6">
-
           {/* DESCRIPCIÓN */}
 
           <div>
@@ -389,14 +338,10 @@ export function TreatmentDetail({
               Conoce el procedimiento
             </p>
 
-            <h3 className="text-primary-dark mt-3 text-xl font-semibold">
-              {treatment.title}
-            </h3>
+            <h3 className="text-primary-dark mt-3 text-xl font-semibold">{treatment.title}</h3>
 
             {treatment.description ? (
-              <p className="text-text-muted mt-3 text-sm leading-[1.9]">
-                {treatment.description}
-              </p>
+              <p className="text-text-muted mt-3 text-sm leading-[1.9]">{treatment.description}</p>
             ) : null}
           </div>
 
@@ -434,9 +379,7 @@ export function TreatmentDetail({
                     <span
                       className={cn(
                         "flex size-11 shrink-0 items-center justify-center rounded-xl text-sm font-bold",
-                        isActive
-                          ? "bg-primary text-on-primary"
-                          : "bg-primary/10 text-primary-dark",
+                        isActive ? "bg-primary text-on-primary" : "bg-primary/10 text-primary-dark",
                       )}
                     >
                       {stepIndex + 1}
@@ -446,9 +389,7 @@ export function TreatmentDetail({
                       <span
                         className={cn(
                           "block text-sm font-semibold",
-                          isActive
-                            ? "text-primary-dark"
-                            : "text-text",
+                          isActive ? "text-primary-dark" : "text-text",
                         )}
                       >
                         {activity?.title ?? code}
@@ -490,9 +431,7 @@ export function TreatmentDetail({
                   key={stepIndex}
                   className={cn(
                     "h-1 flex-1 rounded-full transition-colors",
-                    stepIndex <= activeStep
-                      ? "bg-primary"
-                      : "bg-border",
+                    stepIndex <= activeStep ? "bg-primary" : "bg-border",
                   )}
                 />
               ))}

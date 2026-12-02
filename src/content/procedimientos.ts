@@ -105,6 +105,7 @@ export type TherapyTreatment = {
   image?: string | null;
   imageLabel: string;
   imageFit?: "cover" | "contain";
+  imagePosition?: "center" | "top" | "bottom";
   steps: TherapyActivityCode[];
 };
 
@@ -278,7 +279,7 @@ export const therapyTreatments: TherapyTreatment[] = [
     regionId: "rodilla",
     title: "Infiltración de rodillas",
     description: "Extracción y aplicación de plasma y médula ósea.",
-    image: "/images/servicios/infiltracion-de-rodilla.webp",
+    image: "/images/servicios/infiltracion-rodillas.jpg",
     imageLabel: "Infiltración de rodilla",
     steps: ["G", "ES", "S", "EG", "EM", "EP", "M", "IR", "VIR"],
   },
@@ -288,7 +289,7 @@ export const therapyTreatments: TherapyTreatment[] = [
     regionId: "rodilla",
     title: "Ozonoterapia",
     description: "Infiltración de ozono para reducir inflamación y dolor.",
-    image: "/images/servicios/ozonoterapia.jpg",
+    image: "/images/servicios/ozonoterapia-rodilla.jpg",
     imageLabel: "Ozonoterapia en rodilla",
     steps: ["G", "S", "IRO", "VIR"],
   },
@@ -297,7 +298,7 @@ export const therapyTreatments: TherapyTreatment[] = [
     slug: "infiltracion-coxofemoral",
     regionId: "cadera",
     title: "Infiltración en articulación coxofemoral",
-    image: "/images/servicios/infiltracion-de-cadera.jpg",
+    image: "/images/servicios/infiltracion-coxofemoral.jpg",
     imageLabel: "Infiltración en articulación coxofemoral",
     steps: ["G", "ES", "S", "EG", "EM", "EP", "M", "IACF"],
   },
@@ -306,8 +307,9 @@ export const therapyTreatments: TherapyTreatment[] = [
     slug: "infiltracion-columna-lumbar",
     regionId: "columna-pelvicos",
     title: "Infiltración de columna lumbar",
-    image: "/images/servicios/infiltraciones-lumbares.webp",
+    image: "/images/servicios/infiltracion-columna.jpg",
     imageLabel: "Infiltración de columna lumbar",
+    imagePosition: "top",
     steps: ["G", "ES", "S", "EG", "EM", "EP", "M", "IC", "VCL"],
   },
 
@@ -315,9 +317,9 @@ export const therapyTreatments: TherapyTreatment[] = [
     slug: "infiltracion-hiato-sacro",
     regionId: "columna-pelvicos",
     title: "Infiltración de hiato sacro",
-    image: "/images/servicios/hiato-sacro.jpg",
+    image: "/images/servicios/infiltracion-hiato.jpg",
     imageLabel: "Infiltración en hiato sacro",
-    imageFit: "contain",
+    imagePosition: "top",
     steps: ["G", "ES", "S", "EG", "EM", "EP", "M", "IHS", "VCL"],
   },
 
@@ -326,8 +328,9 @@ export const therapyTreatments: TherapyTreatment[] = [
     regionId: "columna-pelvicos",
     title: "Ozonoterapia",
     description: "Infiltración de ozono para reducir inflamación y dolor.",
-    image: "/images/servicios/ozonoterapia2.jpg",
+    image: "/images/servicios/ozonoterapia-columna.jpg",
     imageLabel: "Ozonoterapia en columna",
+    imagePosition: "top",
     steps: ["G", "S", "ICO", "VCL"],
   },
 ];
