@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import type { ReactNode } from "react";
 
 type SectionHeadingProps = {
   eyebrow?: string;
@@ -40,7 +40,7 @@ export function SectionHeading({
         {title}
       </h2>
       {subtitle ? (
-        <p className="text-text-muted max-w-2xl text-base sm:text-lg">{subtitle}</p>
+        <p className=" whitespace-pre-line text-text-muted max-w-4xl text-base sm:text-lg">{subtitle}</p>
       ) : null}
     </div>
   );

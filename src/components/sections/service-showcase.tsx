@@ -1,9 +1,9 @@
-import Link from "next/link";
+import { Container } from "@/components/ui/container";
 import { IconArrowRight } from "@/components/ui/icons";
 import { MediaFrame } from "@/components/ui/media-frame";
-import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { HomeServiceHighlight } from "@/content/home";
+import Link from "next/link";
 
 type ServiceShowcaseProps = {
   title: string;
@@ -21,7 +21,7 @@ export function ServiceShowcase({ title, subtitle, items, footerCta }: ServiceSh
       <Container>
         <SectionHeading title={title} subtitle={subtitle} variant="display" className="mb-12" />
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:gap-8">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {items.map((item) => (
             <Link key={item.id} href={item.href} className="group block">
               <div className="relative overflow-hidden rounded-3xl">
@@ -29,7 +29,7 @@ export function ServiceShowcase({ title, subtitle, items, footerCta }: ServiceSh
                   src={item.image}
                   alt={`Imagen de ${item.label}`}
                   label={item.imageLabel}
-                  className="aspect-[4/5] w-full sm:aspect-[3/4]"
+                  className="aspect-[5/4] w-full"
                   sizes="(min-width: 640px) 50vw, 100vw"
                 />
                 <div
@@ -43,7 +43,7 @@ export function ServiceShowcase({ title, subtitle, items, footerCta }: ServiceSh
                   <IconArrowRight className="size-4 text-white transition-transform group-hover:translate-x-0.5" />
                 </span>
               </div>
-              <p className="text-text-muted mt-4 text-sm leading-relaxed">{item.description}</p>
+              <p className="text-text-muted mt-3 text-sm leading-snug">{item.description}</p>
             </Link>
           ))}
         </div>

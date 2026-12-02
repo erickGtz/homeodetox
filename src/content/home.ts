@@ -33,7 +33,7 @@ export const homeContent = {
   services: {
     title: "Nuestros Servicios",
     subtitle:
-      "Consulta médica integrativa, terapias guiadas por ultrasonido y formación continua para pacientes y profesionales.",
+      "\n\nYa sea que busques una consulta médica general o un tratamiento para aliviar el dolor crónico y reparar tejidos sin cirugía, estamos para acompañarte. Realizamos valoraciones clínicas integrales y tratamientos regenerativos en rodilla, cadera y columna, combinando ozonoterapia con terapias biológicas como plasma rico en plaquetas, concentrado de médula ósea y tejido adiposo.",
     items: [
       {
         id: "consulta",
@@ -43,14 +43,55 @@ export const homeContent = {
         imageLabel: "Fotografía de una consulta médica",
       },
       {
-        id: "procedimientos",
-        label: "Procedimientos",
+        id: "infiltracion-rodillas",
+        label: "Infiltración de rodillas",
         description: "Medicina regenerativa y terapia del dolor en rodilla, cadera y columna.",
         href: "/servicios/procedimientos",
+        image: "/images/servicios/infiltracion-rodillas.jpg",
+        imageLabel: "Fotografía de una terapia guiada por ultrasonido",
+      },
+      {
+        id: "ozonoterapia-rodillas",
+        label: "Ozonoterapia en rodillas",
+        description: "Medicina regenerativa y terapia del dolor en rodilla, cadera y columna.",
+        href: "/servicios/procedimientos",
+        image: "/images/servicios/ozonoterapia-rodilla.jpg",
+        imageLabel: "Fotografía de una terapia guiada por ultrasonido",
+      },
+      {
+        id: "infiltracion-coxofemoral",
+        label: "Infiltracion de articulación coxofemoral",
+        description: "Medicina regenerativa y terapia del dolor en rodilla, cadera y columna.",
+        href: "/servicios/procedimientos",
+        image: "/images/servicios/infiltracion-coxofemoral.jpg",
+        imageLabel: "Fotografía de una terapia guiada por ultrasonido",
+      },
+      {
+        id: "infiltracion-columna",
+        label: "Infiltracion de columna lumbar",
+        description: "Medicina regenerativa y terapia del dolor en rodilla, cadera y columna.",
+        href: "/servicios/procedimientos",
+        image: "/images/servicios/infiltracion-columna.jpg",
+        imageLabel: "Fotografía de una terapia guiada por ultrasonido",
+      },
+      {
+        id: "infiltracion-hiatosacro",
+        label: "Infiltracion de hiato sacro",
+        description: "Medicina regenerativa y terapia del dolor en rodilla, cadera y columna.",
+        href: "/servicios/procedimientos",
+        image: "/images/servicios/infiltracion-hiato.jpg",
+        imageLabel: "Fotografía de una terapia guiada por ultrasonido",
+      },
+      {
+        id: "ozonoterapia-columna",
+        label: "Ozonoterapia columna lumbar",
+        description: "Medicina regenerativa y terapia del dolor en rodilla, cadera y columna.",
+        href: "/servicios/procedimientos",
+        image: "/images/servicios/ozonoterapia-columna.jpg",
         imageLabel: "Fotografía de una terapia guiada por ultrasonido",
       },
     ] satisfies HomeServiceHighlight[],
-    eventsCta: { label: "Ver eventos y talleres", href: "/servicios/eventos" },
+    
   },
   why: {
     eyebrow: "HomeoDetox",
