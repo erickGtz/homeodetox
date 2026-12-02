@@ -6,6 +6,7 @@ import type { HomeServiceHighlight } from "@/content/home";
 import Link from "next/link";
 
 type ServiceShowcaseProps = {
+  id?: string;
   title: string;
   subtitle?: string;
   items: HomeServiceHighlight[];
@@ -15,9 +16,9 @@ type ServiceShowcaseProps = {
   };
 };
 
-export function ServiceShowcase({ title, subtitle, items, footerCta }: ServiceShowcaseProps) {
+export function ServiceShowcase({ id, title, subtitle, items, footerCta }: ServiceShowcaseProps) {
   return (
-    <section className="bg-surface py-16 sm:py-20">
+    <section id={id} className="bg-surface scroll-mt-28 py-16 sm:py-20">
       <Container>
         <SectionHeading title={title} subtitle={subtitle} variant="display" className="mb-12" />
 

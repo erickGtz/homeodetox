@@ -25,7 +25,7 @@ export const homeContent = {
     actions: [
       {
         label: "Conocer servicios",
-        href: "/servicios/consulta",
+        href: "#servicios",
         variant: "outline-light" as const,
       },
     ],

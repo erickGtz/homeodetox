@@ -69,6 +69,7 @@ export default function Home() {
       />
 
       <ServiceShowcase
+        id="servicios"
         title={services.title}
         subtitle={services.subtitle}
         items={services.items}

@@ -1,4 +1,3 @@
-
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
@@ -67,6 +66,14 @@ export function Button({
   const classes = buttonClasses({ variant, size, className });
 
   if (href) {
+    if (href.startsWith("#")) {
+      return (
+        <a href={href} className={classes}>
+          {children}
+        </a>
+      );
+    }
+
     return (
       <Link href={href} className={classes}>
         {children}
