@@ -1,6 +1,7 @@
+
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-import { cn } from "@/lib/utils";
 
 type ButtonVariant = "primary" | "secondary" | "outline" | "outline-light" | "ghost";
 type ButtonSize = "sm" | "md";
@@ -14,11 +15,22 @@ type ButtonProps = {
 } & Omit<ComponentProps<"button">, "className" | "children">;
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: "bg-primary text-on-primary hover:bg-primary-dark",
+  primary: cn(
+    "bg-primary text-on-primary hover:bg-primary-dark",
+    "shadow-[0_4px_0_0_#1D3D2C,0_8px_18px_rgba(49,93,70,0.25)]",
+    "transition-all duration-300 ease-out",
+    "hover:-translate-y-1",
+    "hover:shadow-[0_6px_0_0_#1D3D2C,0_12px_24px_rgba(49,93,70,0.30)]",
+    "active:translate-y-0 active:shadow-sm",
+  ),
+
   secondary: "bg-secondary text-on-primary hover:bg-primary",
+
   outline: "border border-primary text-primary hover:bg-primary hover:text-on-primary",
+
   "outline-light":
     "border border-white/80 text-white hover:border-primary hover:bg-primary hover:text-on-primary",
+
   ghost: "text-primary hover:bg-primary/10",
 };
 
@@ -37,7 +49,7 @@ export function buttonClasses({
   className?: string;
 }) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-lg font-semibold tracking-widest uppercase transition-colors disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 rounded-lg font-semibold tracking-widest uppercase transition-all duration-300 disabled:pointer-events-none disabled:opacity-50",
     variantClasses[variant],
     sizeClasses[size],
     className,

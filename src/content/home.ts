@@ -14,23 +14,21 @@ export type HomeValue = {
 
 export const homeContent = {
   hero: {
-    eyebrow: "Medicina Integrativa · Homeopatía · Bienestar",
-    title: "Salud natural con respaldo científico y clínico",
+    eyebrow: "Medicina Regenerativa · Homeopatía · Bienestar",
+    title: "Soluciones homeopáticas y atención médica especializada",
     subtitle:
-      "Medicina integrativa y homeopatía en la Ciudad de México. Consultas personalizadas, terapias guiadas por ultrasonido y divulgación para acompañar tu salud.",
+      "Consulta médica y terapias regenerativas. Explora nuestro catálogo de servicios, talleres y eventos médicos.",//agregar en e futuro y tienda oficial de productos homehopaticos
     image: {
-      src: "/images/hero-inicio.png",
+      src: "/images/hero-inicio.jpeg",
       alt: "Frascos de vidrio con plantas medicinales secas",
     },
     actions: [
-      { label: "Agendar consulta", href: "/agendar", variant: "primary" as const },
       {
         label: "Conocer servicios",
         href: "/servicios/consulta",
         variant: "outline-light" as const,
       },
-    ],
-    highlights: ["Productos homeopáticos", "Consulta médica", "Divulgación"],
+    ]
   },
   services: {
     title: "Nuestros Servicios",

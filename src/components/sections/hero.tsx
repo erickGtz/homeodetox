@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import Image from "next/image";
 
 type HeroAction = {
   label: string;
@@ -29,7 +29,9 @@ export function Hero({
   highlights = [],
 }: HeroProps) {
   return (
-    <section className="bg-primary-dark text-on-primary relative isolate overflow-hidden">
+    
+    <section className="relative isolate overflow-hidden text-white">
+      
       {image ? (
         <Image
           src={image.src}
@@ -37,20 +39,23 @@ export function Hero({
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-40"
+          className="object-cover opacity-100"
         />
       ) : null}
 
-      <div
+      {/* Oscurecimiento para mejorar la lectura */}
+            <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(127,164,91,0.35),transparent_55%),radial-gradient(circle_at_80%_0%,rgba(124,153,146,0.45),transparent_50%)]"
+        className="absolute inset-0 bg-black/40"
       />
 
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-28 -right-20 size-[22rem] rounded-full border border-white/10 bg-white/5" />
-        <div className="absolute top-1/3 -right-10 size-40 rounded-full border border-white/10" />
-        <div className="absolute -bottom-24 -left-16 size-72 rounded-full border border-white/10 bg-white/5" />
-      </div>
+        {/* Transición blanca con la navbar */}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-48 bg-gradient-to-b from-white via-white/50 to-transparent"
+      />
+        {/* Contenido */}
 
       <Container className="relative flex min-h-[520px] flex-col items-center justify-center py-20 text-center">
         {eyebrow ? (
