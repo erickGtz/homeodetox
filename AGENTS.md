@@ -118,9 +118,9 @@ homeodetox/
 | Ruta                               | Pantalla                                                                        | Fase         |
 | ---------------------------------- | ------------------------------------------------------------------------------- | ------------ |
 | `/`                                | Inicio: hero, servicios, por qué HomeoDetox, CTA productos, eventos, FAQ + mapa | 1            |
-| `/servicios`                       | Tabs: Consulta / Terapias / Eventos                                             | 1            |
+| `/servicios`                       | Tabs: Consulta / Procedimientos / Eventos                                       | 1            |
 | `/servicios/consulta`              | Ficha del doctor + agendado en dos pasos                                        | 1            |
-| `/servicios/terapias`              | Bloques alternados con CTA de valoración                                        | 1            |
+| `/servicios/procedimientos`        | Galería de tratamientos por región con CTA de valoración                        | 1            |
 | `/servicios/eventos`               | Cursos de formación y talleres                                                  | 1            |
 | `/servicios/eventos/[slug]`        | Detalle de evento: fecha, lugar, horario, costos, cortesías                     | 1            |
 | `/productos`                       | Catálogo con búsqueda y filtros (categoría, beneficio, presentación)            | 1 (estático) |
@@ -152,7 +152,7 @@ producción. Correspondencia actual:
 | `Productos.png`, `Productos-1.png` | `/productos` (dos variantes: teal overlay y hero verde partido)       |
 | `Servicios consultas 1.png`        | `/servicios` pestaña Consulta, paso 1 del agendado                    |
 | `Servicios consultas 2.png`        | `/servicios` pestaña Consulta, paso 2 (calendario + horarios)         |
-| `Servicios consultas 3.png`        | `/servicios` pestaña Terapias                                         |
+| `Servicios consultas 3.png`        | `/servicios` pestaña Procedimientos                                   |
 | `Servicios consultas 4.png`        | `/servicios` pestaña Eventos                                          |
 | `Detalle blog-1.png`               | `/servicios/eventos/[slug]` (detalle de evento, pese al nombre)       |
 | `Blog.png`                         | `/blog`                                                               |

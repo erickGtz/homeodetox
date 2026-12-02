@@ -1,4 +1,3 @@
-
 "use client";
 
 import { TreatmentCard, TreatmentDetail } from "@/components/sections/treatment-card";
@@ -11,7 +10,7 @@ import type {
   TherapyTreatment,
 } from "@/content/procedimientos";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type TherapyGalleryProps = {
   regions: TherapyRegion[];
@@ -20,43 +19,81 @@ type TherapyGalleryProps = {
   labels: TherapyLabels;
 };
 
-export function TherapyGallery({
-  regions,
-  treatments,
-  activities,
-  labels,
-}: TherapyGalleryProps) {
-  const [activeRegionId, setActiveRegionId] = useState<
-    TherapyRegionId | undefined
-  >(regions[0]?.id);
+export function TherapyGallery({ regions, treatments, activities, labels }: TherapyGalleryProps) {
+  const [activeRegionId, setActiveRegionId] = useState<TherapyRegionId | undefined>(regions[0]?.id);
 
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const [scrollTarget, setScrollTarget] = useState<string | null>(null);
 
-  const activeRegion =
-    regions.find((region) => region.id === activeRegionId) ?? regions[0];
+  const activeRegion = regions.find((region) => region.id === activeRegionId) ?? regions[0];
 
   const visibleTreatments = treatments.filter(
     (treatment) => treatment.regionId === activeRegion?.id,
   );
 
-  const selectedTreatment = visibleTreatments.find(
-    (treatment) => treatment.slug === selectedSlug,
-  );
+  const selectedTreatment = visibleTreatments.find((treatment) => treatment.slug === selectedSlug);
+
+  useEffect(() => {
+    function applyHash() {
+      const slug = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+      const treatment = treatments.find((item) => item.slug === slug);
+
+      if (!treatment) {
+        return;
+      }
+
+      setActiveRegionId(treatment.regionId);
+      setSelectedSlug(treatment.slug);
+      setScrollTarget(treatment.slug);
+    }
+
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+
+    return () => window.removeEventListener("hashchange", applyHash);
+  }, [treatments]);
+
+  useEffect(() => {
+    if (!scrollTarget) {
+      return;
+    }
+
+    document.getElementById(scrollTarget)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [scrollTarget]);
+
+  function replaceHash(slug?: string) {
+    const { pathname, search } = window.location;
+    window.history.replaceState(
+      null,
+      "",
+      slug ? `${pathname}${search}#${slug}` : `${pathname}${search}`,
+    );
+  }
 
   function handleRegionChange(regionId: TherapyRegionId) {
     setActiveRegionId(regionId);
     setSelectedSlug(null);
+    setScrollTarget(null);
+    replaceHash();
+  }
+
+  function handleSelect(slug: string) {
+    setSelectedSlug(slug);
+    setScrollTarget(null);
+    replaceHash(slug);
+  }
+
+  function handleBack() {
+    setSelectedSlug(null);
+    setScrollTarget(null);
+    replaceHash();
   }
 
   return (
     <div>
       {/* NAVEGACIÓN POR REGIONES */}
 
-      <div
-        role="group"
-        aria-label={labels.regionNav}
-        className="flex flex-wrap items-start gap-2"
-      >
+      <div role="group" aria-label={labels.regionNav} className="flex flex-wrap items-start gap-2">
         {regions.map((region) => {
           const isActive = region.id === activeRegion?.id;
 
@@ -80,10 +117,7 @@ export function TherapyGallery({
       </div>
 
       {activeRegion ? (
-        <p
-          aria-live="polite"
-          className="text-text-muted mt-4 max-w-2xl text-sm font-light"
-        >
+        <p aria-live="polite" className="text-text-muted mt-4 max-w-2xl text-sm font-light">
           {activeRegion.summary}
         </p>
       ) : null}
@@ -96,19 +130,19 @@ export function TherapyGallery({
             <TreatmentCard
               key={`${activeRegion?.id}-${treatment.slug}`}
               treatment={treatment}
-              onSelect={() => setSelectedSlug(treatment.slug)}
+              onSelect={() => handleSelect(treatment.slug)}
             />
           ))}
         </div>
       ) : (
         /* DETALLE DEL TRATAMIENTO */
 
-        <div className="mt-8">
+        <div id={selectedTreatment.slug} className="mt-8 scroll-mt-36">
           <TreatmentDetail
             treatment={selectedTreatment}
             activities={activities}
             labels={labels}
-            onBack={() => setSelectedSlug(null)}
+            onBack={handleBack}
           />
         </div>
       )}

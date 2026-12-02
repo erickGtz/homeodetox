@@ -29,9 +29,7 @@ export type TherapyActivityCode =
   | "IHS"
   | "IACF";
 
-  const activityFolders: Partial<
-  Record<TherapyActivityCode, string>
-> = {
+const activityFolders: Partial<Record<TherapyActivityCode, string>> = {
   G: "Bloqueos y sedacion",
   ES: "Extraccion sangre",
   S: "Solucion de Klein",
@@ -41,14 +39,12 @@ export type TherapyActivityCode =
   M: "Mezcla",
   IR: "Infiltraccion Rodillas",
   VIR: "Vendoletes rodilla",
-  IRO: "Infiltracion de ozono",
+  IRO: "Ozono rodillas",
   IC: "Infiltracion columna",
-  ICO: "Infiltracion de columna ozono",
+  ICO: "Ozono columna",
   IHS: "Infiltracion hiato sacro",
   IACF: "Infiltracion coxofemoral",
-  VCL: "Vendoletes columna lumbar"
-
-
+  VCL: "Vendoletes columna lumbar",
 };
 
 function getActivityMedia(code: TherapyActivityCode): TherapyMedia[] {
@@ -63,15 +59,17 @@ function getActivityMedia(code: TherapyActivityCode): TherapyMedia[] {
         return [];
       }
 
-      return [{
-        id: file.key,
-        type: file.type,
-        title: file.filename
-          .replace(/^\d+(?:\.\d+)?\s*/, "")
-          .replace(/\.[^.]+$/, "")
-          .trim(),
-        url: file.url,
-      }];
+      return [
+        {
+          id: file.key,
+          type: file.type,
+          title: file.filename
+            .replace(/^\d+(?:\.\d+)?\s*/, "")
+            .replace(/\.[^.]+$/, "")
+            .trim(),
+          url: file.url,
+        },
+      ];
     });
 }
 
@@ -149,8 +147,7 @@ export const therapyRegions: TherapyRegion[] = [
   {
     id: "cadera",
     label: "Cadera",
-    summary:
-      "Infiltración guiada por ultrasonido en la articulación coxofemoral.",
+    summary: "Infiltración guiada por ultrasonido en la articulación coxofemoral.",
   },
   {
     id: "columna-pelvicos",
@@ -174,99 +171,95 @@ export const therapyRegions: TherapyRegion[] = [
  * Los arreglos vacíos indican que todavía no se ha
  * registrado contenido multimedia para esa actividad.
  */
-export const therapyActivities: Record<
-  TherapyActivityCode,
-  TherapyActivity
-> = {
-G: {
-  code: "G",
-  title: "Preparación clínica del paciente",
-  media: getActivityMedia("G"),
-},
+export const therapyActivities: Record<TherapyActivityCode, TherapyActivity> = {
+  G: {
+    code: "G",
+    title: "Preparación clínica del paciente",
+    media: getActivityMedia("G"),
+  },
 
-ES: {
-  code: "ES",
-  title: "Extracción de sangre",
-  media: getActivityMedia("ES"),
-},
+  ES: {
+    code: "ES",
+    title: "Extracción de sangre",
+    media: getActivityMedia("ES"),
+  },
 
-S: {
-  code: "S",
-  title: "Preparación de solución tumescente",
-  media: getActivityMedia("S"),
-},
+  S: {
+    code: "S",
+    title: "Preparación de solución tumescente",
+    media: getActivityMedia("S"),
+  },
 
-EG: {
-  code: "EG",
-  title: "Extracción de grasa",
-  media: getActivityMedia("EG"),
-},
+  EG: {
+    code: "EG",
+    title: "Extracción de grasa",
+    media: getActivityMedia("EG"),
+  },
 
-EM: {
-  code: "EM",
-  title: "Extracción de médula",
-  media: getActivityMedia("EM"),
-},
+  EM: {
+    code: "EM",
+    title: "Extracción de médula",
+    media: getActivityMedia("EM"),
+  },
 
-EP: {
-  code: "EP",
-  title: "Extracción de plasma",
-  media: getActivityMedia("EP"),
-},
+  EP: {
+    code: "EP",
+    title: "Extracción de plasma",
+    media: getActivityMedia("EP"),
+  },
 
-M: {
-  code: "M",
-  title: "Combinación de componentes autólogos",
-  media: getActivityMedia("M"),
-},
+  M: {
+    code: "M",
+    title: "Combinación de componentes autólogos",
+    media: getActivityMedia("M"),
+  },
 
-IR: {
-  code: "IR",
-  title: "Infiltración de rodillas",
-  media: getActivityMedia("IR"),
-},
+  IR: {
+    code: "IR",
+    title: "Infiltración de rodillas",
+    media: getActivityMedia("IR"),
+  },
 
-VIR: {
-  code: "VIR",
-  title: "Colocación de vendoletes",
-  media: getActivityMedia("VIR"),
+  VIR: {
+    code: "VIR",
+    title: "Colocación de vendoletes",
+    media: getActivityMedia("VIR"),
+  },
+  IRO: {
+    code: "IRO",
+    title: "Infiltración de ozono",
+    media: getActivityMedia("IRO"),
+  },
 
-},
-IRO: {
-  code: "VIR",
-  title: "Infiltración de ozono",
-  media: getActivityMedia("IRO"),
-},
+  IC: {
+    code: "IC",
+    title: "Infiltración de columna",
+    media: getActivityMedia("IC"),
+  },
 
-IC: {
-  code: "IC",
-  title: "Infiltración de columna",
-  media: getActivityMedia("IC"),
-},
+  ICO: {
+    code: "ICO",
+    title: "Infiltración columna ozono",
+    media: getActivityMedia("ICO"),
+  },
 
-ICO: {
-  code: "ICO",
-  title: "Infiltración columna ozono",
-  media: getActivityMedia("ICO"),
-},
+  IHS: {
+    code: "IHS",
+    title: "Infiltración de hiato sacro",
+    media: getActivityMedia("IHS"),
+  },
 
-IHS: {
-  code: "IHS",
-  title: "Infiltración de hiato sacro",
-  media: getActivityMedia("IHS"),
-},
+  IACF: {
+    code: "IACF",
+    title: "Infiltración coxofemoral",
+    media: getActivityMedia("IACF"),
+  },
 
-IACF: {
-  code: "IACF",
-  title: "Infiltración coxofemoral",
-  media: getActivityMedia("IACF"),
-},
-
-VCL: {
-  code: "VCL",
-  title: "Colocación de vendoletes",
-  media: getActivityMedia("VCL"),
-},
+  VCL: {
+    code: "VCL",
+    title: "Colocación de vendoletes",
+    media: getActivityMedia("VCL"),
+  },
 };
 
 /**
@@ -342,8 +335,8 @@ export const therapyTreatments: TherapyTreatment[] = [
 /**
  * CONTENIDO GENERAL DE LA SECCIÓN
  */
-export const terapiasContent = {
-  breadcrumbs: [{ label: "Servicios" }, { label: "Terapias" }],
+export const procedimientosContent = {
+  breadcrumbs: [{ label: "Servicios" }, { label: "Procedimientos" }],
 
   heading: "Medicina regenerativa y terapia del dolor",
 
@@ -358,8 +351,7 @@ export const terapiasContent = {
 
   labels: therapyLabels,
 
-  note:
-    "El contenido de esta sección está en revisión médica. Ningún procedimiento sustituye una valoración presencial y los resultados varían en cada paciente.",
+  note: "El contenido de esta sección está en revisión médica. Ningún procedimiento sustituye una valoración presencial y los resultados varían en cada paciente.",
 
   cta: {
     title: "Agenda tu valoración",
@@ -371,8 +363,7 @@ export const terapiasContent = {
 
     secondaryLabel: "Preguntar por WhatsApp",
 
-    whatsappMessage:
-      "Hola, quiero información sobre medicina regenerativa y terapia del dolor.",
+    whatsappMessage: "Hola, quiero información sobre medicina regenerativa y terapia del dolor.",
   },
 
   seo: {

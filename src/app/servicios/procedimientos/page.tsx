@@ -2,29 +2,20 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { TherapyGallery } from "@/components/sections/therapy-gallery";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { terapiasContent } from "@/content/procedimientos";
+import { procedimientosContent } from "@/content/procedimientos";
 import { buildMetadata } from "@/lib/seo";
 import { getWhatsAppLink } from "@/lib/site-config";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = buildMetadata({
-  title: terapiasContent.seo.title,
-  description: terapiasContent.seo.description,
+  title: procedimientosContent.seo.title,
+  description: procedimientosContent.seo.description,
   path: "/servicios/procedimientos",
 });
 
-export default function TerapiasPage() {
-  const {
-  breadcrumbs,
-  heading,
-  intro,
-  regions,
-  treatments,
-  activities,
-  labels,
-  note,
-  cta,
-} = terapiasContent;
+export default function ProcedimientosPage() {
+  const { breadcrumbs, heading, intro, regions, treatments, activities, labels, note, cta } =
+    procedimientosContent;
 
   const whatsappHref = getWhatsAppLink(cta.whatsappMessage);
 
