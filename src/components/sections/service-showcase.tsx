@@ -36,7 +36,7 @@ export function ServiceShowcase({ title, subtitle, items, footerCta }: ServiceSh
                   aria-hidden="true"
                   className="from-primary-dark/85 via-primary-dark/30 absolute inset-0 bg-gradient-to-t to-transparent transition-opacity group-hover:opacity-90"
                 />
-                <span className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-full border border-white/40 bg-white/15 px-5 py-3 backdrop-blur-sm sm:inset-x-5 sm:bottom-5">
+                <span className="absolute in  set-x-4 bottom-4 flex items-center justify-between gap-3 rounded-full border border-white/40 bg-white/15 px-5 py-3 backdrop-blur-sm sm:inset-x-5 sm:bottom-5">
                   <span className="text-sm font-bold tracking-[0.3em] text-white uppercase">
                     {item.label}
                   </span>
