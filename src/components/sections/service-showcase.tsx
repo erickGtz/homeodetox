@@ -44,7 +44,6 @@ export function ServiceShowcase({ id, title, subtitle, items, footerCta }: Servi
                   <IconArrowRight className="size-4 text-white transition-transform group-hover:translate-x-0.5" />
                 </span>
               </div>
-              <p className="text-text-muted mt-3 text-sm leading-snug">{item.description}</p>
             </Link>
           ))}
         </div>
