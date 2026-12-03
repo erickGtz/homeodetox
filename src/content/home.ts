@@ -1,7 +1,6 @@
 export type HomeServiceHighlight = {
   id: string;
   label: string;
-  description: string;
   href: string;
   image?: string | null;
   imageLabel: string;
@@ -33,19 +32,18 @@ export const homeContent = {
   services: {
     title: "Nuestros Servicios",
     subtitle:
-      "\n\nYa sea que busques una consulta médica general o un tratamiento para aliviar el dolor crónico y reparar tejidos sin cirugía, estamos para acompañarte. Realizamos valoraciones clínicas integrales y tratamientos regenerativos en rodilla, cadera y columna, combinando ozonoterapia con terapias biológicas como plasma rico en plaquetas, concentrado de médula ósea y tejido adiposo.",
+      "\n\nRealizamos valoraciones clínicas integrales y tratamientos regenerativos en rodilla, cadera y columna, combinando ozonoterapia con terapias biológicas como plasma rico en plaquetas, concentrado de médula ósea y tejido adiposo.",
     items: [
       {
         id: "consulta",
         label: "Consulta",
-        description: "Valoración médica personalizada y acompañamiento en tu proceso.",
         href: "/servicios/consulta",
         imageLabel: "Fotografía de una consulta médica",
       },
       {
         id: "infiltracion-rodillas",
         label: "Infiltración de rodillas",
-        description: "Medicina regenerativa y terapia del dolor en rodilla, cadera y columna.",
+    
         href: "/servicios/procedimientos#infiltracion-de-rodilla",
         image: "/images/servicios/infiltracion-rodillas.jpg",
         imageLabel: "Fotografía de una terapia guiada por ultrasonido",
@@ -53,7 +51,7 @@ export const homeContent = {
       {
         id: "ozonoterapia-rodillas",
         label: "Ozonoterapia en rodillas",
-        description: "Medicina regenerativa y terapia del dolor en rodilla, cadera y columna.",
+      
         href: "/servicios/procedimientos#ozonoterapia-rodilla",
         image: "/images/servicios/ozonoterapia-rodilla.jpg",
         imageLabel: "Fotografía de una terapia guiada por ultrasonido",
@@ -61,7 +59,7 @@ export const homeContent = {
       {
         id: "infiltracion-coxofemoral",
         label: "Infiltracion de articulación coxofemoral",
-        description: "Medicina regenerativa y terapia del dolor en rodilla, cadera y columna.",
+  
         href: "/servicios/procedimientos#infiltracion-coxofemoral",
         image: "/images/servicios/infiltracion-coxofemoral.jpg",
         imageLabel: "Fotografía de una terapia guiada por ultrasonido",
@@ -69,7 +67,7 @@ export const homeContent = {
       {
         id: "infiltracion-columna",
         label: "Infiltracion de columna lumbar",
-        description: "Medicina regenerativa y terapia del dolor en rodilla, cadera y columna.",
+  
         href: "/servicios/procedimientos#infiltracion-columna-lumbar",
         image: "/images/servicios/infiltracion-columna.jpg",
         imageLabel: "Fotografía de una terapia guiada por ultrasonido",
@@ -77,7 +75,7 @@ export const homeContent = {
       {
         id: "infiltracion-hiatosacro",
         label: "Infiltracion de hiato sacro",
-        description: "Medicina regenerativa y terapia del dolor en rodilla, cadera y columna.",
+      
         href: "/servicios/procedimientos#infiltracion-hiato-sacro",
         image: "/images/servicios/infiltracion-hiato.jpg",
         imageLabel: "Fotografía de una terapia guiada por ultrasonido",
@@ -85,7 +83,6 @@ export const homeContent = {
       {
         id: "ozonoterapia-columna",
         label: "Ozonoterapia columna lumbar",
-        description: "Medicina regenerativa y terapia del dolor en rodilla, cadera y columna.",
         href: "/servicios/procedimientos#ozonoterapia-columna",
         image: "/images/servicios/ozonoterapia-columna.jpg",
         imageLabel: "Fotografía de una terapia guiada por ultrasonido",
